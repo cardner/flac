@@ -1,0 +1,31 @@
+id = "flac"
+name = "FLAC"
+description = "Plays FLAC files, including hi-res ones, in the Music player."
+version = "0.4.0"
+author = "cardner"
+note = "Decoder from Rockbox"
+license = "GPL-3.0-only"
+repository = "https://github.com/cardner/flac"
+api = "2.6"
+category = "codecs"
+stability = "alpha"
+
+[[module]]
+name = "main"
+trigger = "always"
+
+# Both calls to Apple's demuxer factory, FUN_08200064 (docs/firmware-notes.md): a
+# .flac path gets the extension's demuxer, any other goes on to Apple's.
+[[site]]
+name = "demuxer_factory_a"   # in FUN_081d9048
+address = 0x081d9074
+kind = "call"
+expected = 0xeb009bfa
+argc = 3
+
+[[site]]
+name = "demuxer_factory_b"   # in FUN_081fc128
+address = 0x081fc160
+kind = "call"
+expected = 0xeb000fbf
+argc = 3

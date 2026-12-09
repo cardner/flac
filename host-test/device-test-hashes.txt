@@ -1,0 +1,22 @@
+a.flac           ce65d65f
+j.flac           b6a33fa1
+l.flac           5bce00c2
+m.flac           98672cc4   (full rate, flac2wav; the self-test decimates from 0.3.0: see below)
+space-lion.flac  4259dac1
+
+# flac.rvx 0.3.0 and later: the self-test runs files through the demuxer,
+# which decimates above 48 kHz (dithered), so these files hash as:
+m.flac                183e2e75   96 kHz/24 -> 48 kHz
+space-lion-96k.flac   6c2f85d4   96 kHz/24 -> 48 kHz (30 s, upsampled from the CD track)
+space-lion-192k.flac  3feb329b   192 kHz/24 -> 48 kHz (same 30 s)
+
+# On-device results (iPod Classic, RepriseOS 0.5.1, flac.rvx built with SDK v0.5.1)
+# 2026-12-08  a.flac  44100 Hz 2 ch 16 bit  16.4x realtime  decode 1232 ms  disk 214 ms  hash ce65d65f  MATCH
+# 2026-12-08  space-lion.flac, direct reads: wrong in 4 of 5 runs (6cf58ba8 truncated, 12c676aa, ff06700b, 5d0565ee, 5b21ce67; CRC-16 errors 1-3 per run)
+# 2026-12-08  space-lion.flac, 64 KB aligned block reads: 4259dac1 MATCH, CRC ok, 3 of 3 runs. 14.5x real time before CRC checking; 8.1x with a bitwise CRC-16 (now table-driven)
+# 2026-12-08  final self-test (64 KB block reads, table CRC-16), one run each:
+#   m.flac           96000 Hz 2 ch 24-bit   5.9x  decode 3423 ms  disk 413 ms   98672cc4 MATCH  CRC ok
+#   space-lion.flac  44100 Hz 2 ch 16-bit  12.6x  decode 34006 ms disk 4703 ms  4259dac1 MATCH  CRC ok
+#   a.flac           44100 Hz 2 ch 16-bit  14.5x  decode 1387 ms  disk 168 ms   ce65d65f MATCH  CRC ok
+#   j.flac           44100 Hz 1 ch 16-bit  16.8x  decode 1205 ms  disk 148 ms   b6a33fa1 MATCH  CRC ok
+#   l.flac           44100 Hz 2 ch 24-bit  12.0x  decode 1677 ms  disk 246 ms   5bce00c2 MATCH  CRC ok (first reported as 5dce00c2: a typo, confirmed)

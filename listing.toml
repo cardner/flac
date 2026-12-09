@@ -1,0 +1,8 @@
+details = "Plays FLAC files in the Music app: mono or stereo, up to 24-bit, and hi-res up to 384 kHz, which is converted to 44.1 or 48 kHz. Scrubbing and seeking work. The tracks must be in the iPod library, added by a sync tool that writes FLAC entries, such as Walkman Sync. Settings > FLAC (in Settings > Sound with the Sound Menu extension) turns FLAC playback on or off and shows playback statistics."
+author_handle = "cardner"
+models = ["iPod classic"]
+
+# Add screenshots before the first catalog release, for example:
+# [[screenshots]]
+# file = "screenshots/settings.png"
+# alt = "Settings > FLAC with FLAC Playback on."

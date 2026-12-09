@@ -1,0 +1,9 @@
+build/
+build-selftest/
+host-test/build/
+emu/build/
+__pycache__/
+config.mk
+*.rvx
+.DS_Store
+third_party/libffmpegFLAC/
